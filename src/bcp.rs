@@ -143,11 +143,17 @@ pub struct BcpClient {
     http: Client,
 }
 
-impl BcpClient {
-    pub fn new() -> Self {
+impl Default for BcpClient {
+    fn default() -> Self {
         Self {
             http: Client::new(),
         }
+    }
+}
+
+impl BcpClient {
+    pub fn new() -> Self {
+        Self::default()
     }
 
     pub async fn fetch_pairings(

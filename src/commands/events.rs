@@ -35,18 +35,17 @@ async fn add(
         String,
     >,
 ) -> Result<(), Error> {
-    if let (Some(cat), Some(sub)) = (&category, &subcategory) {
-        if cat.eq_ignore_ascii_case("tournament")
-            && !TOURNAMENT_SUBCATEGORIES.contains(&sub.to_lowercase().as_str())
-        {
-            ctx.say(format!(
-                "Invalid tournament subcategory **{}**. Valid options: {}",
-                sub,
-                TOURNAMENT_SUBCATEGORIES.join(", ")
-            ))
-            .await?;
-            return Ok(());
-        }
+    if let (Some(cat), Some(sub)) = (&category, &subcategory)
+        && cat.eq_ignore_ascii_case("tournament")
+        && !TOURNAMENT_SUBCATEGORIES.contains(&sub.to_lowercase().as_str())
+    {
+        ctx.say(format!(
+            "Invalid tournament subcategory **{}**. Valid options: {}",
+            sub,
+            TOURNAMENT_SUBCATEGORIES.join(", ")
+        ))
+        .await?;
+        return Ok(());
     }
 
     let pool = &ctx.data().pool;

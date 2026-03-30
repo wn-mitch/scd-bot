@@ -43,16 +43,16 @@ async fn main() {
         .fetch_one(&pool)
         .await
         .expect("failed to count teammates");
-    if count.0 == 0 {
-        if let Ok(contents) = std::fs::read_to_string("teammates.txt") {
-            for line in contents.lines() {
-                let name = line.trim();
-                if !name.is_empty() && !name.starts_with('#') {
-                    let _ = db::add_teammate(&pool, name).await;
-                }
+    if count.0 == 0
+        && let Ok(contents) = std::fs::read_to_string("teammates.txt")
+    {
+        for line in contents.lines() {
+            let name = line.trim();
+            if !name.is_empty() && !name.starts_with('#') {
+                let _ = db::add_teammate(&pool, name).await;
             }
-            tracing::info!("Seeded teammates from teammates.txt");
         }
+        tracing::info!("Seeded teammates from teammates.txt");
     }
 
     let framework = poise::Framework::builder()
